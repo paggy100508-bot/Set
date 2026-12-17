@@ -69,7 +69,7 @@
 
       function personContent(personIndex){
         const person=PEOPLE[personIndex];
-        return '<img class="person-photo" src="data:image/png;base64,' + CUTOUTS[person.key] + '" alt="' + person.name + '真人照片" draggable="false"><span class="person-name">' + person.name + '</span>';
+        return '<img class="person-photo" src="' + CUTOUTS[person.key] + '" alt="' + person.name + '真人照片" draggable="false"><span class="person-name">' + person.name + '</span>';
       }
       function cellMarkup(index,personIndex){
         return `<div class="cell-content">${personContent(personIndex)}</div><span class="cell-number">${String(index+1).padStart(2,'0')}</span>`;
