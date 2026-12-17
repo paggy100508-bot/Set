@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f5f1e6">
+  <title>賽特名人拉霸｜九宮格</title>
+  <style>
+    :root{color-scheme:light;--paper:#f5f1e6;--ink:#19332c;--muted:#758078;--green:#245f4e;--line:#dce1d5;--gold:#edc66d}
+    *{box-sizing:border-box}body{margin:0;min-height:100vh;background:radial-gradient(ellipse at 50% 2%,#fffdf6 0,#f5f1e6 68%);color:var(--ink);font-family:"Aptos","Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif;letter-spacing:.02em}button{font:inherit}.page{width:min(1040px,calc(100% - 36px));margin:0 auto;padding:22px 0 40px}
+    header{display:flex;align-items:center;justify-content:space-between;padding-bottom:18px;border-bottom:1px solid var(--line)}.brand{display:flex;align-items:center;gap:11px}.brand-mark{display:grid;place-items:center;width:42px;height:42px;border-radius:14px;color:#fff;background:#245f4e;font-size:17px;font-weight:900;letter-spacing:-.08em;box-shadow:0 5px 12px #245f4e35}.brand-title{margin:0;font-weight:850;font-size:17px}.brand-sub{margin:3px 0 0;color:var(--muted);font-size:10px;letter-spacing:.14em;text-transform:uppercase}.header-note{color:#78827a;font-size:12px}
+    main{max-width:790px;margin:0 auto;padding-top:26px}.intro{text-align:center;margin-bottom:17px}.eyebrow{margin:0 0 6px;color:var(--green);font-size:10px;font-weight:850;letter-spacing:.2em}.intro h1{margin:0;font-size:clamp(27px,5vw,38px);letter-spacing:-.04em}.intro p:last-child{margin:8px auto 0;color:#65736a;font-size:13px;line-height:1.7}
+    .stats{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;margin-bottom:14px}.stat{padding:10px 14px;border:1px solid var(--line);border-radius:13px;background:#fffdf7;display:flex;justify-content:space-between;align-items:center}.stat-label{display:block;color:var(--muted);font-size:10px;font-weight:700}.stat-value{display:block;margin-top:3px;font-size:20px;font-weight:850;font-variant-numeric:tabular-nums}.stat-icon{font-size:16px;color:#94a28f}
+    .machine{position:relative;padding:18px 23px 20px;border:1px solid #143b32;border-radius:27px;background:linear-gradient(145deg,#286653 0%,#1c4c40 48%,#153d34 100%);box-shadow:0 16px 34px #233a2c27,inset 0 1px #ffffff22,inset 0 -4px #0e302866;overflow:hidden}.machine:before{content:"";position:absolute;inset:8px;border:1px solid #c3a55b5e;border-radius:21px;pointer-events:none}.machine-head{position:relative;display:flex;align-items:center;justify-content:space-between;margin:0 5px 13px;color:#f7e8b9}.machine-label{font-size:10px;font-weight:850;letter-spacing:.19em}.machine-lights{display:flex;gap:7px}.machine-lights i{width:6px;height:6px;border-radius:50%;background:#f0cb72;box-shadow:0 0 8px #ffdb81;animation:blink 1.2s ease-in-out infinite alternate}.machine-lights i:nth-child(2){animation-delay:.3s}.machine-lights i:nth-child(3){animation-delay:.6s}
+    .grid-frame{position:relative;padding:11px;border:1px solid #c7a75e;background:linear-gradient(135deg,#d1b675,#f4e5bc 45%,#b9954d);border-radius:17px;box-shadow:inset 0 2px 5px #74572e55,0 5px 10px #0f302b44}.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.cell{position:relative;min-width:0;height:143px;display:grid;place-items:center;border:1px solid #dedbd0;border-radius:11px;background:linear-gradient(180deg,#f2f0e9,#fffefa 18%,#fffefa 82%,#eeece4);box-shadow:inset 0 4px 9px #0000000a,0 2px 4px #765b2b22;overflow:hidden;transition:transform .2s,border-color .2s,box-shadow .2s}.cell::before,.cell::after{content:"";position:absolute;z-index:2;left:0;right:0;height:10px;pointer-events:none}.cell::before{top:0;background:linear-gradient(#19332c12,transparent)}.cell::after{bottom:0;background:linear-gradient(transparent,#19332c12)}.cell-content{width:100%;height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;transition:transform .18s,filter .18s}.person-photo{display:block;width:100%;height:110px;max-width:128px;object-fit:contain;object-position:center bottom}.person-name{color:#243a32;font-size:12px;font-weight:850;letter-spacing:.02em}.cell-number{position:absolute;right:7px;bottom:5px;z-index:3;color:#afb1a8;font-size:9px;font-weight:700;font-variant-numeric:tabular-nums}.cell-content.spinning{animation:roll .14s linear infinite;filter:blur(1.5px)}.cell.winning{z-index:1;border:2px solid #edbd4d;box-shadow:0 0 0 3px #edbd4d55,0 0 22px #e9bb4e90,inset 0 0 14px #fff0ba;animation:winPop .42s ease both}.cell.placeholder .cell-content{color:#c6aa66;font-size:28px;font-weight:950;letter-spacing:-.08em;text-shadow:0 2px #fff}
+    .result{min-height:41px;display:flex;justify-content:center;align-items:center;padding:8px 4px 0;color:#f5f0dc;text-align:center;font-size:13px;font-weight:700}.result strong{color:#ffdc83}.lines{display:flex;justify-content:center;flex-wrap:wrap;gap:5px;margin:2px 0 14px}.line-pill{padding:4px 8px;border:1px solid #ffffff3b;border-radius:99px;color:#e3e7d7;background:#ffffff0c;font-size:9px;font-weight:700;transition:.2s}.line-pill.hit{border-color:#ffd978;color:#3e3320;background:#f3cb6c;box-shadow:0 0 11px #f3cb6c45}.line-pill.miss{opacity:.52}
+    .controls{display:flex;justify-content:center;align-items:center;gap:12px}.spin{min-width:208px;min-height:51px;padding:0 25px;border:1px solid #ffe49b;border-radius:14px;color:#413319;background:linear-gradient(180deg,#ffe8a7,#eabf5a);box-shadow:0 5px 0 #a87b31,0 9px 17px #071f1b40,inset 0 1px #fff8da;font-size:16px;font-weight:900;letter-spacing:.04em;cursor:pointer;transition:transform .12s,filter .15s}.spin:hover:not(:disabled){filter:brightness(1.05);transform:translateY(-1px)}.spin:active:not(:disabled){transform:translateY(3px);box-shadow:0 2px 0 #a87b31,0 4px 8px #071f1b40}.spin:disabled{filter:grayscale(.5);opacity:.62;cursor:not-allowed}.cost{color:#d9e4d4;font-size:11px}.reset{display:block;margin:13px auto 0;border:0;background:transparent;color:#dce5d8;text-decoration:underline;text-underline-offset:3px;font-size:11px;cursor:pointer;opacity:.82}.reset:hover{opacity:1}
+    .payouts{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:14px}.payout{padding:10px 8px;border:1px solid var(--line);border-radius:12px;background:#fffdf8;text-align:center}.payout-name{display:block;color:#647269;font-size:10px;font-weight:700}.payout-value{display:block;margin-top:3px;color:var(--green);font-size:15px;font-weight:900}.payout.jackpot{border-color:#e6cd8c;background:#fff9e8}.payout.jackpot .payout-value{color:#a8781e}.howto{margin:13px 1px 0;padding:13px 15px;border:1px solid var(--line);border-radius:13px;background:#fbfaf4}.howto h2{margin:0 0 5px;font-size:11px}.howto p{margin:0;color:#67736a;font-size:11px;line-height:1.7}.credits{margin:10px 1px 0;color:#67736a;font-size:10px;line-height:1.7}.credits summary{cursor:pointer;text-align:center;color:#68776d}.credits ul{padding-left:18px}.credits a{color:#245f4e}.footer-note{margin:10px 0 0;color:#8b9188;text-align:center;font-size:10px}
+    @keyframes blink{to{opacity:.35;box-shadow:0 0 2px #ffdb81}}@keyframes roll{0%{transform:translateY(-5px);opacity:.72}100%{transform:translateY(5px);opacity:1}}@keyframes winPop{50%{transform:scale(1.06)}100%{transform:scale(1)}}
+    @media(max-width:620px){.page{width:calc(100% - 24px);padding-top:14px}.header-note{display:none}main{padding-top:21px}.intro{margin-bottom:14px}.intro p:last-child{max-width:370px}.stats{gap:6px}.stat{padding:9px 10px}.stat-value{font-size:18px}.machine{padding:15px 14px 17px;border-radius:22px}.machine:before{inset:6px;border-radius:17px}.grid-frame{padding:8px}.grid{gap:6px}.cell{height:126px;border-radius:9px}.person-photo{height:93px;max-width:105px}.person-name{font-size:11px}.payouts{gap:5px}.payout{padding:9px 3px}.payout-name{font-size:9px}.payout-value{font-size:13px}}
+    @media(max-width:390px){.grid-frame{padding:6px}.grid{gap:5px}.cell{height:109px}.person-photo{height:78px;max-width:88px}.person-name{font-size:10px}.spin{min-width:180px}.cost{font-size:10px}.line-pill{padding:4px 6px;font-size:8px}}
+    @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important}}
+  </style>
+</head>
+<body>
+  <div class="page">
+    <header><div class="brand"><div class="brand-mark" aria-hidden="true">SET</div><div><p class="brand-title">賽特名人拉霸</p><p class="brand-sub">People slot · 3 × 3</p></div></div><div class="header-note">轉出三位名人，連線好手氣。</div></header>
+    <main>
+      <section class="intro"><p class="eyebrow">九宮格・名人連線</p><h1>賴清德 × 川普 × 黃仁勳</h1><p>九宮格轉出三位名人，任一橫列、直行或斜線三格相同就得分。</p></section>
+      <section class="stats" aria-label="遊戲統計"><div class="stat"><div><span class="stat-label">遊戲點數</span><span class="stat-value" id="credits">100</span></div><span class="stat-icon" aria-hidden="true">✦</span></div><div class="stat"><div><span class="stat-label">轉動次數</span><span class="stat-value" id="spins">0</span></div><span class="stat-icon" aria-hidden="true">↻</span></div><div class="stat"><div><span class="stat-label">最高單次獎金</span><span class="stat-value" id="best">0</span></div><span class="stat-icon" aria-hidden="true">♛</span></div></section>
+      <section class="machine" aria-label="九宮格名人拉霸機">
+        <div class="machine-head"><span class="machine-label">✦　SET PEOPLE SLOT　✦</span><span class="machine-lights" aria-hidden="true"><i></i><i></i><i></i></span></div>
+        <div class="grid-frame"><div class="grid" id="grid" aria-label="九宮格遊戲區"></div></div>
+        <div class="result" id="result" role="status" aria-live="polite">準備好了嗎？轉動九宮格試試手氣！</div>
+        <div class="lines" id="lines" aria-label="連線位置"></div>
+        <div class="controls"><button class="spin" id="spin" type="button">✦　開始拉霸　✦</button><span class="cost">每轉花費 5 點</span></div>
+        <button class="reset" id="reset" type="button">重新開始（回復 100 點）</button>
+      </section>
+      <section class="payouts" aria-label="派彩表"><div class="payout"><span class="payout-name">命中 1 條連線</span><span class="payout-value">+25 點</span></div><div class="payout"><span class="payout-name">命中 2 條連線</span><span class="payout-value">+50 點</span></div><div class="payout"><span class="payout-name">命中 3 條連線</span><span class="payout-value">+75 點</span></div><div class="payout jackpot"><span class="payout-name">九格全部相同</span><span class="payout-value">+500 點</span></div></section>
+      <section class="howto"><h2>玩法說明</h2><p>每次花費 5 點，九格會隨機出現賴清德、川普、黃仁勳。任一橫列、直行或兩條對角線三格同一人物，就命中一條連線並獲得 25 點；多條連線可累加。九格全部相同可得 500 點。</p></section>
+      <details class="credits"><summary>照片來源與授權</summary><ul>
+        <li>賴清德：<a href="https://commons.wikimedia.org/wiki/File:Lai_Ching-te_election_infobox.jpg" target="_blank" rel="noreferrer">總統府官方肖像</a>，依<a href="https://www.president.gov.tw/Page/18" target="_blank" rel="noreferrer">臺灣政府網站資料開放宣告（GWOIA）</a>使用，人物已去背。</li>
+        <li>川普：<a href="https://commons.wikimedia.org/wiki/File:Donald_Trump_official_portrait.jpg" target="_blank" rel="noreferrer">Shealah Craighead 攝</a>，美國聯邦政府作品，公有領域；人物已去背。</li>
+        <li>黃仁勳：<a href="https://commons.wikimedia.org/wiki/File:Jensen_Huang_(cropped).jpg" target="_blank" rel="noreferrer">印度總理辦公室攝</a>，GODL-India 授權；人物已去背。</li>
+      </ul></details>
+      <p class="footer-note">遊戲點數僅供娛樂，不具現金價值。</p>
+    </main>
+  </div>
+  <script src="assets/lai-ching-te-cutout.js"></script>
+  <script src="assets/donald-trump-cutout.js"></script>
+  <script src="assets/jensen-huang-cutout.js"></script>
+  <script>
+    (() => {
+      const CUTOUTS=Object.fromEntries(Object.entries(window.SLOT_CUTOUTS).map(([key,base64])=>{const binary=atob(base64);const bytes=Uint8Array.from(binary,char=>char.charCodeAt(0));return [key,URL.createObjectURL(new Blob([bytes],{type:'image/png'}))]}));
+      const PEOPLE = [
+        {name:'賴清德', key:'lai-ching-te'},
+        {name:'川普', key:'donald-trump'},
+        {name:'黃仁勳', key:'jensen-huang'}
+      ];
+      const PAYLINES = [
+        {name:'上橫列',cells:[0,1,2]}, {name:'中橫列',cells:[3,4,5]}, {name:'下橫列',cells:[6,7,8]},
+        {name:'左直行',cells:[0,3,6]}, {name:'中直行',cells:[1,4,7]}, {name:'右直行',cells:[2,5,8]},
+        {name:'左斜線',cells:[0,4,8]}, {name:'右斜線',cells:[2,4,6]}
+      ];
+      const COST=5;
+      let credits=100, spins=0, best=0, busy=false, spinId=0;
+      const gridEl=document.getElementById('grid'), resultEl=document.getElementById('result'), spinButton=document.getElementById('spin');
+      const creditsEl=document.getElementById('credits'), spinsEl=document.getElementById('spins'), bestEl=document.getElementById('best'), linesEl=document.getElementById('lines');
+
+      function personContent(personIndex){
+        const person=PEOPLE[personIndex];
+        return '<img class="person-photo" src="data:image/png;base64,' + CUTOUTS[person.key] + '" alt="' + person.name + '真人照片" draggable="false"><span class="person-name">' + person.name + '</span>';
+      }
+      function cellMarkup(index,personIndex){
+        return `<div class="cell-content">${personContent(personIndex)}</div><span class="cell-number">${String(index+1).padStart(2,'0')}</span>`;
+      }
+      function renderGrid(symbols){
+        gridEl.innerHTML=symbols.map((personIndex,index)=>`<div class="cell" id="cell-${index}" aria-label="第 ${index+1} 格：${PEOPLE[personIndex].name}">${cellMarkup(index,personIndex)}</div>`).join('');
+      }
+      function renderLines(hitLines=[]){
+        const hits=new Set(hitLines.map(line=>line.name));
+        linesEl.innerHTML=PAYLINES.map(line=>`<span class="line-pill ${hits.has(line.name)?'hit':hitLines.length?'miss':''}">${line.name}</span>`).join('');
+      }
+      function evaluate(symbols){
+        const hitLines=PAYLINES.filter(line=>line.cells.every(index=>symbols[index]===symbols[line.cells[0]]));
+        return {hitLines,full:symbols.every(symbol=>symbol===symbols[0])};
+      }
+      function updateStats(){
+        creditsEl.textContent=credits;spinsEl.textContent=spins;bestEl.textContent=best;
+        spinButton.disabled=busy||credits<COST;
+        spinButton.textContent=credits<COST&&!busy?'點數不足・重新開始':'✦　開始拉霸　✦';
+      }
+      function clearGrid(){
+        gridEl.querySelectorAll('.cell').forEach((cell,index)=>{cell.classList.remove('winning');cell.classList.add('placeholder');const content=cell.querySelector('.cell-content');content.className='cell-content';content.innerHTML='SET';});
+        renderLines();
+      }
+      function startSpin(){
+        if(busy||credits<COST)return;
+        busy=true;spinId++;const id=spinId;credits-=COST;spins++;updateStats();
+        resultEl.textContent='九宮格轉動中……';renderLines();
+        const symbols=Array.from({length:9},()=>Math.floor(Math.random()*PEOPLE.length));
+        gridEl.querySelectorAll('.cell').forEach((cell,index)=>{
+          cell.classList.remove('placeholder','winning');
+          const content=cell.querySelector('.cell-content');content.className='cell-content spinning';content.innerHTML='SET';
+          setTimeout(()=>{
+            if(id!==spinId)return;
+            const target=cell.querySelector('.cell-content');target.className='cell-content';target.innerHTML=personContent(symbols[index]);
+          },430+index*66);
+        });
+        setTimeout(()=>{
+          if(id!==spinId)return;
+          const outcome=evaluate(symbols);renderLines(outcome.hitLines);
+          outcome.hitLines.forEach(line=>line.cells.forEach(index=>document.getElementById(`cell-${index}`).classList.add('winning')));
+          const winnings=outcome.full?500:outcome.hitLines.length*25;
+          credits+=winnings;best=Math.max(best,winnings);busy=false;
+          if(outcome.full)resultEl.innerHTML='<strong>全版大獎！</strong> 九格同一人物，獲得 +500 點！';
+          else if(outcome.hitLines.length)resultEl.innerHTML=`命中 <strong>${outcome.hitLines.length} 條連線</strong>，獲得 <strong>+${winnings} 點</strong>！`;
+          else resultEl.textContent='沒有連線，再試試手氣吧！';
+          updateStats();
+          if(credits<COST)resultEl.innerHTML+=' <span style="color:#f4d68e">點數用完了，可重新開始。</span>';
+        },1080);
+      }
+      function resetGame(){
+        spinId++;busy=false;credits=100;spins=0;best=0;clearGrid();
+        resultEl.textContent='新的一局開始了，祝你好手氣！';updateStats();
+      }
+      document.getElementById('spin').addEventListener('click',startSpin);
+      document.getElementById('reset').addEventListener('click',resetGame);
+      renderGrid(Array.from({length:9},(_,index)=>index%PEOPLE.length));renderLines();updateStats();
+    })();
+  </script>
+</body>
+</html>
